@@ -1,0 +1,81 @@
+{
+  "id": "monkeyslegion",
+  "name": "MonkeysLegion",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "MonkeysLegion PHP apps with .ml.php views.",
+  "detect": {
+    "files": [
+      "resources/views/**/*.ml.php",
+      "bin/ml"
+    ],
+    "composer": [
+      "monkeyscloud/monkeyslegion"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "composer serve",
+    "url": "http://localhost:8000",
+    "alternatives": [
+      {
+        "when": "server.php",
+        "command": "composer dev",
+        "url": "http://localhost:8080"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "resources/views/components/**/*.ml.php"
+    ],
+    "exclude": [],
+    "kind": "ml-component"
+  },
+  "styling": [
+    {
+      "glob": "*.ml.php",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "resources/css/app.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "public/**/*.{html,js}"
+    ]
+  },
+  "promote": {
+    "routeFile": "resources/views/{kebab}.ml.php",
+    "indexFile": "resources/views/home.ml.php",
+    "componentFile": "resources/views/components/ui/{kebab}.ml.php",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "resources/css/fonts.css",
+    "motion": "css",
+    "rules": "Write .ml.php views that use the existing layout in resources/views/layouts. Register the route the way the app's routes already do. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/monkeyslegion-design/SKILL.md"
+}

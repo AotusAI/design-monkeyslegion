@@ -1,0 +1,5 @@
+{
+  "require": {
+    "monkeyscloud/monkeyslegion": "^1.0"
+  }
+}
