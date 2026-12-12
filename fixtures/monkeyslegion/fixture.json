@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "bin/ml": "#!/usr/bin/env php\n",
+    "composer.json": "{\n  \"require\": {\n    \"monkeyscloud/monkeyslegion\": \"^1.0\"\n  }\n}\n",
+    "resources/views/components/ui/button.ml.php": "<button>{{ $slot }}</button>\n",
+    "resources/views/home.ml.php": "<main>\n  <h1>{{ $title }}</h1>\n</main>\n"
+  },
+  "production": {
+    "public/index.html": "<!doctype html><main><h1>Home</h1></main>\n"
+  },
+  "rendered": {
+    "index.html": "<!-- aotus-src: resources/views/home.ml.php:1:1 --><main><!-- aotus-src: resources/views/home.ml.php:2:3 --><h1 id=\"title\">Home</h1><!-- aotus-src: resources/views/components/ui/button.ml.php:1:1 --><button id=\"cta\">Go</button></main>\n"
+  }
 }
